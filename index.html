@@ -1,0 +1,2317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aisha's portfolio — data, software, AI, and technology." />
+  <title>Aisha | Data, Software & Technology</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #ff78ad;
+      --pink-dark: #e83c88;
+      --hot-pink: #ff3992;
+      --pink-soft: #fff0f6;
+      --pink-pale: #fff9fc;
+      --ink: #382633;
+      --muted: #806b79;
+      --white: #fff;
+      --line: #f8d5e5;
+      --lavender: #cbb8ff;
+      --peach: #ffd6b0;
+      --yellow: #ffe58f;
+      --shadow: 0 16px 45px rgba(242, 56, 135, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button { font: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 44px));
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: .04em;
+      font-size: 1.25rem;
+    }
+
+    .brand span { color: var(--hot-pink); }
+
+    .navlinks {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .navlinks a:hover { color: var(--hot-pink); }
+
+    .menu {
+      display: none;
+      border: 0;
+      background: var(--pink-soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+      color: var(--hot-pink);
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(203,184,255,.35), transparent 22%),
+        radial-gradient(circle at 8% 90%, rgba(255,182,213,.35), transparent 25%),
+        linear-gradient(135deg, #fff 5%, #fff3f8 52%, #ffe0ed 100%);
+      padding: 110px 0 105px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "✦";
+      position: absolute;
+      top: 70px;
+      right: 13%;
+      color: var(--hot-pink);
+      font-size: 3rem;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    .hero::after {
+      content: "✧";
+      position: absolute;
+      bottom: 45px;
+      left: 5%;
+      color: #b69aff;
+      font-size: 3.5rem;
+      animation: float 4s infinite ease-in-out;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 55px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--pink-dark);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    h1 {
+      font: 700 clamp(2.8rem, 6vw, 5rem)/1.08 "Playfair Display", serif;
+      margin: 19px 0 22px;
+      letter-spacing: -.035em;
+    }
+
+    h1 em {
+      background: linear-gradient(90deg, #f23887, #ff78ad, #b69aff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-style: normal;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 1.05rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 21px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .88rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg, #ff3992, #f26da8);
+      color: white;
+      box-shadow: 0 9px 24px rgba(242,56,135,.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(242,56,135,.3);
+    }
+
+    .btn-outline {
+      border-color: #f4a8c8;
+      color: var(--pink-dark);
+      background: rgba(255,255,255,.8);
+    }
+
+    .btn-outline:hover {
+      background: var(--pink-soft);
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      position: relative;
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--line);
+      padding: 32px;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      transform: rotate(2deg);
+      transition: .3s ease;
+    }
+
+    .hero-card:hover { transform: rotate(0) translateY(-5px); }
+
+    .monogram {
+      width: 78px;
+      height: 78px;
+      display: grid;
+      place-items: center;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #ffb6d5, #ff78ad);
+      color: white;
+      font: 700 2.2rem "Playfair Display", serif;
+      margin-bottom: 23px;
+    }
+
+    .hero-card h3 {
+      font: 700 1.45rem "Playfair Display", serif;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-size: .9rem;
+      margin: 0;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .mini-stats div {
+      background: var(--pink-soft);
+      padding: 14px;
+      border-radius: 16px;
+    }
+
+    .mini-stats div:nth-child(2) { background: #f2edff; }
+
+    .mini-stats strong {
+      display: block;
+      color: var(--pink-dark);
+      font-size: 1.3rem;
+    }
+
+    .mini-stats small { color: var(--muted); }
+
+    /* GENERAL SECTIONS */
+
+    section { padding: 88px 0; }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 38px;
+    }
+
+    .section-head h2 {
+      font: 700 clamp(2rem, 4vw, 3rem) "Playfair Display", serif;
+      margin: 10px 0 13px;
+      letter-spacing: -.025em;
+    }
+
+    .section-head h2::after {
+      content: " ✧";
+      color: var(--pink);
+      font-size: .65em;
+    }
+
+    .section-head p,
+    .about-copy p { color: var(--muted); }
+
+    .soft-section {
+      background:
+        radial-gradient(circle at 95% 5%, rgba(203,184,255,.17), transparent 20%),
+        var(--pink-pale);
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .about-note {
+      background: linear-gradient(135deg, #fff0f6, #fff7fb);
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      padding: 29px;
+    }
+
+    .about-note strong {
+      color: var(--pink-dark);
+      display: block;
+      font: 700 1.3rem "Playfair Display", serif;
+      margin-bottom: 8px;
+    }
+
+    .about-note p { color: var(--muted); }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .fact {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      background: white;
+    }
+
+    .fact small {
+      display: block;
+      color: var(--muted);
+    }
+
+    .fact b { font-size: .94rem; }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .skill-card,
+    .experience-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      padding: 25px;
+      transition: .25s ease;
+    }
+
+    .skill-card:hover,
+    .experience-card:hover {
+      transform: translateY(-4px);
+      border-color: #f5a3c5;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      margin-bottom: 15px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--pink-soft);
+      color: #b92e70;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 600;
+    }
+
+    .skill-card:nth-child(3n + 2) .tag {
+      background: #f2edff;
+      color: #7656ba;
+    }
+
+    .skill-card:nth-child(3n) .tag {
+      background: #fff3e9;
+      color: #b56a37;
+    }
+
+    /* PROJECTS */
+
+    .projects-section { background: white; }
+
+    .project-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    .project-count {
+      color: var(--muted);
+      font-size: .85rem;
+      white-space: nowrap;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 30px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--pink);
+      color: var(--pink-dark);
+    }
+
+    .filter-btn.active {
+      background: var(--hot-pink);
+      color: white;
+      border-color: var(--hot-pink);
+      box-shadow: 0 6px 17px rgba(242,56,135,.2);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      overflow: hidden;
+      transition: .25s ease;
+      animation: appear .35s ease both;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: #f5a3c5;
+    }
+
+    .project-image {
+      height: 185px;
+      background: linear-gradient(135deg, #fff0f6, #f2edff);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-placeholder {
+      color: #d879a5;
+      font-size: 2.5rem;
+    }
+
+    .project-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 21px;
+    }
+
+    .project-category {
+      color: var(--pink-dark);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .67rem;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .project-card h3 {
+      font: 700 1.16rem "Playfair Display", serif;
+      margin: 0 0 10px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: .86rem;
+      margin: 0 0 15px;
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 17px;
+    }
+
+    .project-tools span {
+      background: var(--pink-soft);
+      color: #a43b6d;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: .68rem;
+      font-weight: 600;
+    }
+
+    .project-metric {
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+      margin-top: auto;
+      color: var(--pink-dark);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .small-btn {
+      border: 1px solid #f3b4cf;
+      background: white;
+      color: var(--pink-dark);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .small-btn:hover {
+      background: var(--pink-soft);
+    }
+
+    .small-btn.primary {
+      background: var(--hot-pink);
+      border-color: var(--hot-pink);
+      color: white;
+    }
+
+    .small-btn.primary:hover { background: var(--pink-dark); }
+
+    .empty-state {
+      display: none;
+      padding: 45px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--pink-pale);
+      border-radius: 20px;
+    }
+
+    /* PROJECT DETAIL MODAL */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(48, 27, 40, .55);
+      backdrop-filter: blur(7px);
+      padding: 22px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-panel {
+      position: relative;
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 25px;
+      padding: 32px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.2);
+      animation: modalIn .25s ease;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      border: 0;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-panel h2 {
+      font: 700 1.9rem "Playfair Display", serif;
+      margin: 10px 40px 10px 0;
+    }
+
+    .modal-panel h3 {
+      font-size: 1rem;
+      margin: 24px 0 8px;
+    }
+
+    .modal-panel p,
+    .modal-panel li {
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .modal-panel ul { padding-left: 20px; }
+
+    .modal-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .modal-tools span {
+      background: var(--pink-soft);
+      color: #a43b6d;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .modal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    /* EXPERIENCE */
+
+    .timeline { display: grid; gap: 17px; }
+
+    .experience-card {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 25px;
+    }
+
+    .date {
+      color: var(--pink-dark);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .experience-card h3 {
+      font-size: 1.05rem;
+      margin: 4px 0;
+    }
+
+    .org {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .experience-card ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .experience-card li::marker { color: var(--pink); }
+    /* NAVIGATION HOVER */
+
+    .navlinks a {
+      position: relative;
+      transition: color .25s ease;
+    }
+
+    .navlinks a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 0;
+      height: 2px;
+      border-radius: 5px;
+      background: var(--hot-pink);
+      transition: width .25s ease;
+    }
+
+    .navlinks a:hover {
+      color: var(--hot-pink);
+    }
+
+    .navlinks a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO CARD */
+
+    .hero-card {
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "✧";
+      position: absolute;
+      top: 22px;
+      right: 25px;
+      color: #ff78ad;
+      font-size: 2rem;
+      opacity: .5;
+      transition: .4s ease;
+    }
+
+    .hero-card:hover::after {
+      transform: rotate(35deg) scale(1.3);
+      opacity: 1;
+    }
+
+    /* MINI STATS */
+
+    .mini-stats div {
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .mini-stats div:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(242, 56, 135, .12);
+    }
+
+    /* MODAL */
+
+    .modal-panel {
+      border: 1px solid rgba(255, 182, 213, .7);
+    }
+
+    .modal-tools span {
+      transition: .2s ease;
+    }
+
+    .modal-tools span:hover {
+      background: var(--hot-pink);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.8), transparent 22%),
+        radial-gradient(circle at 90% 80%, rgba(203,184,255,.4), transparent 25%),
+        linear-gradient(135deg, #ffeaf3, #ffd3e5 55%, #ffe7d9);
+      text-align: center;
+    }
+
+    .contact .section-head {
+      margin: 0 auto 28px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    footer {
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+      background: #fff9fc;
+      border-top: 1px solid var(--line);
+    }
+
+    @keyframes twinkle {
+      0%,100% { opacity: .4; transform: scale(.85); }
+      50% { opacity: 1; transform: scale(1.15) rotate(15deg); }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(15px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 460px; transform: none; }
+      .skills-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 30px, 1120px); }
+      nav { min-height: 65px; }
+      .menu { display: block; }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        padding: 18px 24px;
+        background: white;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .navlinks.open { display: flex; }
+      .hero { padding: 72px 0; }
+      section { padding: 65px 0; }
+
+      .skills-grid, .projects-grid, .facts {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-card {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .project-intro {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .modal-panel { padding: 23px; }
+      .project-image { height: 200px; }
+    }
+
+    /* INTERACTIVE SKILL CARDS */
+
+    .skill-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      cursor: default;
+      transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+    }
+
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 120, 173, .13),
+        rgba(203, 184, 255, .12),
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    .skill-card::after {
+      content: attr(data-hint);
+      display: block;
+      color: var(--pink-dark);
+      font-size: .73rem;
+      font-weight: 700;
+      margin-top: 17px;
+      opacity: .65;
+      transform: translateY(4px);
+      transition: .3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-7px);
+      border-color: #ff78ad;
+      box-shadow:
+        0 15px 35px rgba(242, 56, 135, .14),
+        0 0 0 3px rgba(255, 120, 173, .08);
+    }
+
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+
+    .skill-card:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      font-size: 1.35rem;
+      margin-bottom: 17px;
+      transition: .3s ease;
+    }
+
+    .skill-card:hover .skill-icon {
+      color: white;
+      background: linear-gradient(135deg, var(--hot-pink), #b69aff);
+      transform: rotate(-7deg) scale(1.08);
+    }
+
+    .skill-description {
+      color: var(--muted);
+      font-size: .82rem;
+      margin: -5px 0 16px;
+    }
+
+    .tag {
+      transition:
+        transform .2s ease,
+        background .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-3px);
+      background: #ff78ad !important;
+      color: white !important;
+      box-shadow: 0 5px 12px rgba(242, 56, 135, .18);
+    }
+
+    /* PROJECT CARD INTERACTIONS */
+
+    .project-image img {
+      transition: transform .5s ease, filter .4s ease;
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.07);
+      filter: saturate(1.08);
+    }
+
+    .project-image::after {
+      content: "✧ Explore project";
+      position: absolute;
+      right: 13px;
+      bottom: 13px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: white;
+      background: rgba(232, 60, 136, .9);
+      font-size: .7rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(7px);
+      transition: .3s ease;
+      pointer-events: none;
+    }
+
+    .project-card:hover .project-image::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card {
+      cursor: default;
+    }
+
+    .project-card .small-btn {
+      transition: .25s ease;
+    }
+
+    .project-card .small-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(242, 56, 135, .15);
+    }
+
+    /* EXPERIENCE INTERACTIONS */
+
+    .experience-card {
+      transition:
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .experience-card:hover {
+      background: #fff8fb;
+      border-color: #f4b5d0;
+      box-shadow: 0 8px 24px rgba(232, 60, 136, .08);
+    }
+
+    /* CUTE HOT PINK FACTS HOVER */
+
+    .fact {
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .fact:hover {
+      background: #fff0f7;
+      border-color: #ff69a6;
+      box-shadow: 0 6px 18px rgba(255, 77, 145, 0.13);
+      transform: translateY(-3px);
+    }
+
+    .fact small {
+      transition: color 0.3s ease;
+    }
+
+    .fact b {
+      transition: color 0.3s ease;
+    }
+
+    .fact:hover small {
+      color: #ff4f9a;
+    }
+
+    .fact:hover b {
+      color: #ed2780;
+    }
+
+    /* ACCESSIBILITY */
+
+    .filter-btn:focus-visible,
+    .btn:focus-visible,
+    .small-btn:focus-visible,
+    .menu:focus-visible {
+      outline: 3px solid rgba(255, 57, 146, .35);
+      outline-offset: 3px;
+    }
+
+    @media (hover: none) {
+      .skill-card::after {
+        opacity: .85;
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+
+/* MOBILE RESPONSIVE IMPROVEMENTS */
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  /* Navigation */
+  nav {
+    min-height: 65px;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .menu {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+  }
+
+  .navlinks {
+    top: 65px;
+    padding: 20px 22px;
+    gap: 16px;
+    box-shadow: 0 12px 20px rgba(56, 38, 51, .06);
+  }
+
+  .navlinks a {
+    display: block;
+    width: 100%;
+    padding: 5px 0;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 65px 0 55px;
+  }
+
+  .hero-grid {
+    gap: 35px;
+  }
+
+  h1 {
+    font-size: clamp(2.45rem, 10.5vw, 3.5rem);
+    overflow-wrap: break-word;
+  }
+
+  .hero p {
+    font-size: .96rem;
+    line-height: 1.75;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .actions .btn {
+    flex: 1 1 140px;
+    min-height: 46px;
+    padding: 12px 15px;
+    font-size: .82rem;
+  }
+
+  .hero-card {
+    width: 100%;
+    max-width: none;
+    padding: 24px;
+    border-radius: 23px;
+  }
+
+  .monogram {
+    width: 65px;
+    height: 65px;
+    font-size: 1.9rem;
+    border-radius: 20px;
+  }
+
+  .mini-stats {
+    gap: 9px;
+  }
+
+  .mini-stats div {
+    padding: 12px;
+  }
+
+  .mini-stats strong {
+    font-size: 1.2rem;
+  }
+
+  .mini-stats small {
+    font-size: .72rem;
+  }
+
+  /* General sections */
+  section {
+    padding: 58px 0;
+  }
+
+  .section-head {
+    margin-bottom: 27px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.85rem, 8vw, 2.4rem);
+  }
+
+  .section-head p,
+  .about-copy p {
+    font-size: .92rem;
+  }
+
+  /* About */
+  .about-grid {
+    gap: 25px;
+  }
+
+  .about-note {
+    padding: 22px;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .fact {
+    padding: 13px 15px;
+  }
+
+  /* Skills */
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .skill-card {
+    padding: 22px;
+  }
+
+  /* Projects */
+  .project-intro {
+    gap: 12px;
+  }
+
+  .project-count {
+    white-space: normal;
+  }
+
+  .filters {
+    gap: 8px;
+    margin-bottom: 23px;
+  }
+
+  .filter-btn {
+    padding: 9px 12px;
+    font-size: .75rem;
+    min-height: 40px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .project-image {
+    height: 190px;
+  }
+
+  .project-content {
+    padding: 19px;
+  }
+
+  .project-card h3 {
+    font-size: 1.13rem;
+  }
+
+  .project-card p {
+    font-size: .84rem;
+  }
+
+  .project-actions {
+    gap: 9px;
+  }
+
+  .small-btn {
+    min-height: 40px;
+    padding: 9px 13px;
+  }
+
+  /* Experience */
+  .experience-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 21px;
+  }
+
+  .experience-card ul {
+    font-size: .85rem;
+    padding-left: 18px;
+  }
+
+  /* Project modal */
+  .modal {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .modal-panel {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    max-height: calc(100vh - 24px);
+    margin: auto 0;
+    padding: 22px 19px;
+    border-radius: 20px;
+  }
+
+  .modal-panel h2 {
+    font-size: 1.55rem;
+  }
+
+  .modal-panel p,
+  .modal-panel li {
+    font-size: .85rem;
+  }
+
+  .modal-links .btn {
+    min-height: 44px;
+    font-size: .8rem;
+  }
+
+  .modal-close {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Contact */
+  .contact-links {
+    gap: 10px;
+  }
+
+  .contact-links .btn {
+    min-height: 46px;
+    flex: 1 1 135px;
+  }
+
+  /* Prevent long text from overflowing */
+  .about-copy,
+  .project-content,
+  .experience-card,
+  .modal-panel {
+    overflow-wrap: anywhere;
+  }
+
+  /* Disable hover-only movement on touch screens */
+  .skill-card:hover,
+  .project-card:hover,
+  .experience-card:hover,
+  .fact:hover {
+    transform: none;
+  }
+
+  .project-card:hover .project-image img {
+    transform: none;
+  }
+
+  .mini-stats div:hover {
+    transform: none;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 380px) {
+  .wrap {
+    width: calc(100% - 26px);
+  }
+
+  .hero {
+    padding-top: 55px;
+  }
+
+  h1 {
+    font-size: 2.35rem;
+  }
+
+  .hero-card {
+    padding: 20px;
+  }
+
+  .mini-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filter-btn {
+    font-size: .7rem;
+    padding: 8px 10px;
+  }
+
+  .project-content {
+    padding: 17px;
+  }
+
+  .modal-panel {
+    padding: 19px 16px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#home">Aisha<span>.</span></a>
+        <button
+          class="menu"
+          id="menuBtn"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navlinks"
+        >
+          ☰
+        </button>
+        <div class="navlinks" id="navlinks">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Portfolio · 2026</div>
+          <h1>Data, ideas<br>&amp; <em>technology.</em></h1>
+          <p>
+            Hi, I'm Aisha — an Informatics student at Universitas Diponegoro
+            interested in using data and technology to understand problems,
+            build practical solutions, and support better decisions.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore my work ↗</a>
+            <a class="btn btn-outline" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="monogram">A.</div>
+          <h3>Curious by nature.<br>Analytical by practice.</h3>
+          <p>
+            Exploring the intersection of software development,
+            data analytics, machine learning, and IT governance.
+          </p>
+          <div class="mini-stats">
+            <div><strong>3.93</strong><small>GPA / 4.00</small></div>
+            <div><strong>15K+</strong><small>Text Records Analyzed</small></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="section-head">
+          <div class="eyebrow">A little about me</div>
+          <h2>Connecting ideas with data.</h2>
+          <div class="about-note">
+            <strong>My focus</strong>
+            <p>
+              Building practical solutions, understanding patterns,
+              improving processes, and communicating findings clearly.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            I'm an Informatics undergraduate at Universitas Diponegoro with a
+            strong interest in the intersection of technology, data, and business.
+          </p>
+
+          <p>
+            Through academic projects, hands-on development, laboratory assistance,
+            and internship experience, I have built practical skills in software
+            development, data analysis, machine learning, and database management.
+            These experiences have allowed me to explore how technology can
+            streamline processes, uncover meaningful insights, and address
+            real-world challenges.
+          </p>
+
+          <p>
+            Beyond the technical aspects, I enjoy understanding business needs,
+            analyzing systems and processes, and translating complex problems
+            into practical solutions. I'm particularly interested in using
+            analytical thinking and technology to support better decisions
+            and create meaningful improvements.
+          </p>
+
+          <p>
+            My areas of interest include Data Analytics, Business Intelligence,
+            IT Governance, Technology Consulting, and Data-Driven Decision-Making.
+          </p>
+
+          <div class="facts">
+            <div class="fact"><small>Education</small><b>Universitas Diponegoro</b></div>
+            <div class="fact"><small>Major</small><b>Informatics</b></div>
+            <div class="fact"><small>Based in</small><b>Semarang, Indonesia</b></div>
+            <div class="fact"><small>Interests</small><b>Data · Technology · Governance</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="soft-section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What I work with</div>
+          <h2>Skills &amp; tools</h2>
+          <p>A growing toolkit across software, data, AI, and analytical problem-solving.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card" data-hint="Building intelligent, data-driven solutions ✧">
+            <div class="skill-icon">✳</div>
+            <h3>AI & Machine Learning</h3>
+            <p class="skill-description">Developing predictive models and exploring patterns in data.</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">YOLOv8</span>
+              <span class="tag">CatBoost</span>
+              <span class="tag">Random Forest</span>
+              <span class="tag">K-Means</span>
+              <span class="tag">IndoBERT</span>
+              <span class="tag">DistilBERT</span>
+              <span class="tag">Sentiment Analysis</span>
+              <span class="tag">Predictive Modeling</span>
+              <span class="tag">Demand Forecasting</span>
+            </div>
+          </article>
+
+          <article class="skill-card" data-hint="Turning raw data into reliable information ✧">
+            <div class="skill-icon">⌘</div>
+            <h3>Data Engineering & Databases</h3>
+            <p class="skill-description">Preparing, querying, validating, and organizing structured data.</p>
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">JOIN</span>
+              <span class="tag">Subqueries</span>
+              <span class="tag">GROUP BY</span>
+              <span class="tag">Aggregate Functions</span>
+              <span class="tag">CSV Data Import</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Feature Engineering</span>
+              <span class="tag">Data Cleaning</span>
+              <span class="tag">Data Validation</span>
+              <span class="tag">Data Aggregation</span>
+            </div>
+          </article>
+
+          <article class="skill-card" data-hint="Building useful applications and workflows ✧">
+            <div class="skill-icon">⌘</div>
+            <h3>Software Engineering</h3>
+            <p class="skill-description">Developing database-driven applications and integrating services.</p>
+            <div class="tags">
+              <span class="tag">Laravel</span>
+              <span class="tag">Google Drive API</span>
+              <span class="tag">Google Sheets API</span>
+              <span class="tag">Database-driven Web Apps</span>
+              <span class="tag">Black-box Testing</span>
+            </div>
+          </article>
+
+          <article class="skill-card" data-hint="Making insights clear and actionable ✧">
+            <div class="skill-icon">▥</div>
+            <h3>Analytics & Visualization</h3>
+            <p class="skill-description">Translating data into reports, trends, and business insights.</p>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">Google Looker Studio</span>
+              <span class="tag">Excel PivotTables</span>
+              <span class="tag">VLOOKUP</span>
+              <span class="tag">XLOOKUP</span>
+              <span class="tag">SUMIFS</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag">Statistical Analysis</span>
+              <span class="tag">Trend Analysis</span>
+            </div>
+          </article>
+
+          <article class="skill-card" data-hint="Connecting technology with organizational goals ✧">
+            <div class="skill-icon">✧</div>
+            <h3>Governance & Delivery</h3>
+            <p class="skill-description">Evaluating processes, identifying gaps, and planning improvements.</p>
+            <div class="tags">
+              <span class="tag">COBIT 2019</span>
+              <span class="tag">Gap Analysis</span>
+              <span class="tag">Benchmarking</span>
+              <span class="tag">IT Risk Identification</span>
+              <span class="tag">Process Analysis</span>
+              <span class="tag">WBS</span>
+              <span class="tag">Critical Path Planning</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects-section" id="projects">
+      <div class="wrap">
+        <div class="project-intro">
+          <div class="section-head" style="margin-bottom:0">
+            <div class="eyebrow">Selected work</div>
+            <h2>Projects I'm proud of.</h2>
+            <p>
+              A collection of projects exploring software, data,
+              machine learning, governance, and project delivery.
+            </p>
+          </div>
+          <div class="project-count" id="projectCount">Showing all projects</div>
+        </div>
+
+        <div class="filters" id="projectFilters">
+          <button class="filter-btn active" data-filter="all">All projects</button>
+          <button class="filter-btn" data-filter="web">Web Development &amp; UI/UX</button>
+          <button class="filter-btn" data-filter="data">Data &amp; Analytics</button>
+          <button class="filter-btn" data-filter="ai">AI &amp; Machine Learning</button>
+          <button class="filter-btn" data-filter="cv">Computer Vision</button>
+          <button class="filter-btn" data-filter="governance">IT Governance &amp; Business</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+        <div class="empty-state" id="emptyState">
+          No projects found in this category yet.
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="soft-section" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Where I've contributed</div>
+          <h2>Experience</h2>
+          <p>Learning through building, supporting others, and collaborating with teams.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="experience-card">
+            <div class="date">DEC 2026 — PRESENT</div>
+            <div>
+              <h3>Big Data Analytics Project-Based Intern</h3>
+              <div class="org">Kimia Farma x Rakamin Academy</div>
+              <ul>
+                <li>Participating in a project-based internship focused on big data analytics and business intelligence.</li>
+                <li>Completing structured weekly learning activities through analytical article reviews, company coaching sessions, and practical assignments.</li>
+                <li>Working through data analytics tasks involving data preparation, exploration, and business-oriented analysis.</li>
+                <li>Developing a final project focused on analyzing one year of product sales data and translating findings into a business intelligence dashboard.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-card">
+            <div class="date">JAN 2026 — FEB 2026</div>
+            <div>
+              <h3>Full Stack Developer Intern</h3>
+              <div class="org">Directorate of Innovation and Cooperation · Universitas Diponegoro</div>
+              <ul>
+                <li>Developed user-facing pages for IPRHub, a web-based registration and verification platform serving 13 faculties and schools.</li>
+                <li>Integrated Google Drive and Google Sheets APIs for document management and data synchronization.</li>
+                <li>Analyzed registration workflows and user requirements, and tested assigned features in collaboration with Directorate and IT stakeholders.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="experience-card">
+            <div class="date">AUG 2025 — DEC 2025</div>
+            <div>
+              <h3>Database Laboratory Teaching Assistant</h3>
+              <div class="org">Universitas Diponegoro</div>
+              <ul>
+                <li>Guided 23 students in database fundamentals, relational database design, and SQL implementation.</li>
+                <li>Helped troubleshoot queries and evaluated assignments and laboratory reports.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="experience-card">
+            <div class="date">AUG 2024 — DEC 2024</div>
+            <div>
+              <h3>Basic System Laboratory Teaching Assistant</h3>
+              <div class="org">Universitas Diponegoro</div>
+              <ul>
+                <li>Guided 21 students in digital logic and circuit design using CircuitVerse.</li>
+                <li>Evaluated practical assignments and provided constructive feedback.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Let's connect</div>
+          <h2>Have a project or opportunity in mind?</h2>
+          <p>
+            I'm always open to connecting, learning, and exploring opportunities
+            in data, software, and technology.
+          </p>
+        </div>
+
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:aishasha1204@gmail.com">Email me ↗</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/aisha-796521316/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Aisha · Made with curiosity, creativity, and a love for technology. ♡</div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="Close project details">×</button>
+      <div class="eyebrow" id="modalCategory"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalSummary"></p>
+
+      <h3>Tools &amp; technologies</h3>
+      <div class="modal-tools" id="modalTools"></div>
+
+      <h3>My contribution</h3>
+      <ul id="modalContribution"></ul>
+
+      <h3>Results &amp; highlights</h3>
+      <ul id="modalResults"></ul>
+
+      <div class="modal-links" id="modalLinks"></div>
+    </div>
+  </div>
+
+  <script>
+    // PROJECT DATA
+    // To add or edit projects, update the objects in this array.
+
+    const projects = [
+      // =====================================================
+      // WEB DEVELOPMENT & UI/UX
+      // =====================================================
+
+      {
+        id: "iprhub",
+        title: "IPRHub",
+        category: "Web Development",
+        categories: ["web"],
+        year: "2026",
+        image: "assets/iprhub.png",
+        summary: "A web-based intellectual property registration and verification platform designed to streamline patent and copyright administration across Universitas Diponegoro.",
+        tools: ["Laravel", "PHP", "MySQL", "Google Drive API", "Google Sheets API"],
+        metric: "Platform serving 13 faculties and schools",
+        contribution: [
+          "Developed assigned user-facing pages for IPRHub, a web-based registration and verification platform.",
+          "Integrated Google Drive and Google Sheets APIs to support document management and data synchronization.",
+          "Analyzed existing registration workflows and user requirements to identify process inefficiencies and digital transformation opportunities.",
+          "Conducted testing on assigned features and collaborated with Directorate and IT stakeholders to align the solution with operational needs."
+        ],
+        results: [
+          "Supported the digitalization of patent and copyright registration workflows.",
+          "Contributed to a platform serving 13 faculties and schools."
+        ],
+        links: [
+          { label: "Open live platform", url: "https://iprhub.apps.undip.ac.id/" },
+          { label: "View screenshot", url: "https://drive.google.com/file/d/1DLiih-bCcrIz5RLnypMvPb5AKC2cKqnF/view?usp=drive_link" }
+        ]
+      },
+
+      {
+        id: "studentpedia",
+        title: "StudentPedia",
+        category: "Web Development & Project Delivery",
+        categories: ["web"],
+        year: "2025",
+        image: "assets/studentpedia.jpeg",
+        summary: "A student-oriented marketplace catalog platform featuring product discovery, seller information, and automated administrative reporting.",
+        tools: ["Laravel", "PHP", "MySQL", "Laravel DomPDF", "Black-box Testing"],
+        metric: "57 test cases passed · Rp58.72M project estimate",
+        contribution: [
+          "Built product search and filtering features by store name, product, category, city, and province using Laravel and MySQL.",
+          "Implemented automated PDF report generation using Laravel DomPDF for seller accounts, store listings, and product rankings.",
+          "Designed and executed 57 requirement-traced black-box test cases, including six report-accuracy tests.",
+          "Prepared project planning documents, including Work Breakdown Structure (WBS), cost estimation, and Critical Path scheduling."
+        ],
+        results: [
+          "All 57 black-box test cases passed.",
+          "Prepared a project cost estimate of IDR 58.72 million.",
+          "Developed a 50-day project schedule using Critical Path analysis."
+        ],
+        links: [
+          { label: "GitHub repository", url: "https://github.com/aishasha13/StudentPedia" },
+          { label: "View screenshot", url: "https://drive.google.com/file/d/11ie67TiF9b9S5_6WfgbBZxGbUPm4VMS3/view?usp=drive_link" }
+        ]
+      },
+
+      {
+        id: "batik-rifaiyah",
+        title: "Kampung Batik Rifa'iyah",
+        category: "Web Development",
+        categories: ["web"],
+        year: "2026",
+        image: "assets/batik-rifaiyah.png",
+        summary: "A digital platform supporting the introduction, documentation, and preservation of Kampung Batik Rifa'iyah's local heritage and tourism information.",
+        tools: ["Web Development", "Digital Archiving", "Documentation"],
+        metric: "Digital platform for local cultural heritage",
+        contribution: [
+          "Contributed to a digital initiative supporting the promotion and preservation of Kampung Batik Rifa'iyah.",
+          "Focused on environmental documentation and the management of KKN-related digital archives.",
+          "Supported the organization of information and documentation to improve accessibility for the community."
+        ],
+        results: [
+          "Supported the digital documentation of local heritage and community activities.",
+          "Contributed to an online platform introducing Kampung Batik Rifa'iyah."
+        ],
+        links: [
+          { label: "GitHub repository", url: "https://github.com/aishasha13/kkn-rifaiyah" },
+          { label: "Open live website", url: "https://batikrifaiyahbatang.com/" }
+        ]
+      },
+
+      {
+        id: "bukabuku",
+        title: "BukaBuku",
+        category: "Web Development",
+        categories: ["web"],
+        year: "2025",
+        image: "assets/bukabuku.png",
+        summary: "A web-based book marketplace featuring buyer and seller interfaces, book discovery, and transaction management.",
+        tools: ["JavaScript", "CSS", "PHP", "Database Management"],
+        metric: "Buyer & seller dashboard experience",
+        contribution: [
+          "Contributed to the development of a book marketplace with separate buyer and seller interfaces.",
+          "Worked with dashboard functionality and book-related information management.",
+          "Implemented or supported book recommendation features based on popularity, using the most-read books as the ranking basis rather than personalized recommendations.",
+          "Worked with JavaScript, CSS, and PHP without relying on a web development framework."
+        ],
+        results: [
+          "Provided a structured interface for book discovery and marketplace activities.",
+          "Included popularity-based book recommendations to help users discover frequently read books."
+        ],
+        links: [
+          { label: "GitHub repository", url: "https://github.com/aishasha13/project-pbp-1" }
+      ]
+      },
+
+      {
+        id: "petualangan",
+        title: "Petualangan Si Kecil",
+        category: "UI/UX Design",
+        categories: ["web"],
+        year: "2024",
+        image: "assets/petualangan-si-kecil.png",
+        summary: "An interactive adventure-themed design project focused on creating an engaging and accessible user experience for young users.",
+        tools: ["Figma", "UI Design", "UX Design", "Interactive Prototyping"],
+        metric: "Interactive Figma prototype",
+        contribution: [
+          "Designed the user interface and visual direction for an interactive adventure-themed experience.",
+          "Used Figma to develop interface layouts and interactive prototype flows.",
+          "Focused on presenting an engaging user journey through visual elements and interface interactions."
+        ],
+        results: [
+          "Produced a Figma-based UI/UX design and interactive prototype."
+        ],
+        links: [
+          { label: "GitHub repository", url: "https://www.figma.com/proto/Vn8iI8D5GofkPDc9B595CK/IMK-After?page-id=0%3A1&node-id=1-3013&node-type=canvas&viewport=553%2C-310%2C0.12&t=8emGUlmTDO2G0KMY-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A3013&show-proto-sidebar=1" }
+        ]
+      },
+
+      // =====================================================
+      // DATA & ANALYTICS
+      // =====================================================
+
+      {
+        id: "joints",
+        title: "JOINTS 2026 · Movie Ticket Demand Forecasting",
+        category: "Data Science & Forecasting",
+        categories: ["data", "ai"],
+        year: "2026",
+        image: "assets/joints-forecast.png",
+        visual: "forecast",
+        summary: "A collaborative forecasting project to predict movie ticket demand across multiple forecast horizons using historical transactions and external data.",
+        tools: ["Python", "CatBoost", "Feature Engineering", "Regression"],
+        metric: "46% lower validation error than baseline",
+        contribution: [
+          "Collaborated with a teammate to engineer features from 138,959 historical transaction records.",
+          "Integrated 397 movie metadata entries, 366 holiday calendar records, and 207 city-level ticket pricing records.",
+          "Built seven horizon-specific CatBoost regression models to forecast ticket demand across D4–D10.",
+          "Compared model performance against the baseline and iterated to improve forecasting results."
+        ],
+        results: [
+          "Forecasted 72,611 ticket-demand records across D4–D10.",
+          "Achieved an average validation MASE of 0.3116 compared with 0.5771 for the baseline.",
+          "Reduced validation error by approximately 46% against the baseline."
+        ],
+        links: []
+      },
+
+      {
+        id: "coastal-sentiment",
+        title: "Coastal Tourism Sentiment Analysis",
+        category: "Data Analytics & NLP",
+        categories: ["data", "ai"],
+        year: "2026",
+        image: "assets/coastal-sentiment.png",
+        summary: "An Indonesian text classification study analyzing public sentiment toward coastal tourism through comparative experiments using transformer-based models.",
+        tools: [
+          "Python",
+          "NLP",
+          "IndoBERT",
+          "DistilBERT",
+          "Text Preprocessing",
+          "5-Fold Cross-Validation"
+        ],
+        metric: "15,000+ records · 8 experimental scenarios · 5-fold evaluation",
+        contribution: [
+          "Processed and analyzed more than 15,000 text records related to coastal tourism.",
+          "Performed text preprocessing and exploratory analysis to prepare the dataset for sentiment classification.",
+          "Conducted comparative experiments using IndoBERT and DistilBERT across eight experimental scenarios.",
+          "Evaluated model performance using Accuracy, Precision, Recall, and Macro F1 with five-fold cross-validation."
+        ],
+        results: [
+          "Compared IndoBERT and DistilBERT performance across multiple experimental configurations.",
+          "Analyzed cross-validation results to examine the impact of different experimental settings.",
+          "Previously reported baseline performance: 94.9% accuracy and 91.85% F1-score; verify whether these metrics belong to the same final experimental setup before displaying them."
+        ],
+        links: []
+      },
+
+      {
+        id: "shopee",
+        title: "Shopee Review Rating Prediction",
+        category: "Data Analytics & Predictive Modeling",
+        categories: ["data", "ai"],
+        year: "2025",
+        image: "assets/shopee-review.png",
+        summary: "A review analytics project exploring how customer review text can be used to predict product ratings.",
+        tools: ["Python", "NLP", "TF-IDF", "Ridge Regression"],
+        metric: "2,500 customer reviews analyzed",
+        contribution: [
+          "Processed and analyzed 2,500 customer reviews.",
+          "Performed data cleaning, duplicate handling, and exploratory data analysis.",
+          "Transformed review text into numerical features using TF-IDF.",
+          "Developed a Ridge Regression model to predict review ratings from text."
+        ],
+        results: [
+          "Previously reported model performance: MAE 0.94.",
+          "Explored the relationship between review language and customer rating behavior."
+        ],
+        links: []
+      },
+
+      {
+        id: "medicine-shortage",
+        title: "Medicine Shortage Risk Prediction",
+        category: "Data Analytics & Machine Learning",
+        categories: ["data", "ai"],
+        year: "2025",
+        image: "assets/medicine-shortage.png",
+        summary: "A data-driven project analyzing medicine records and applying clustering and classification techniques to explore medicine shortage risk.",
+        tools: ["Python", "K-Means", "Random Forest", "Data Analysis"],
+        metric: "1,668 records · 248 generic medicines",
+        contribution: [
+          "Analyzed a dataset containing 1,668 records covering 248 generic medicines.",
+          "Applied data preprocessing and exploratory analysis to understand medicine data characteristics.",
+          "Used K-Means clustering to explore patterns in the dataset.",
+          "Applied Random Forest for predictive modeling and evaluated model performance."
+        ],
+        results: [
+          "Previously reported classification accuracy: 94.27%.",
+          "Explored the use of data analytics and machine learning for medicine shortage risk assessment."
+        ],
+        links: []
+      },
+
+      {
+        id: "email-detection",
+        title: "Email Detection",
+        category: "Data Analytics & Machine Learning",
+        categories: ["data", "ai"],
+        year: "2025",
+        image: "assets/email-detection.png",
+        summary: "A machine learning project involving email data classification.",
+        tools: ["Python", "Naive Bayes", "KNN", "Hybrid Classification"],
+        metric: "Email classification project",
+        contribution: [
+          "Explored email data and machine learning-based classification.",
+          "Applied a data-driven approach to distinguish email categories."
+        ],
+        results: [
+          "Project details and evaluation metrics will be added after the final implementation details are confirmed."
+        ],
+        links: []
+      },
+
+      // =====================================================
+      // AI & MACHINE LEARNING
+      // =====================================================
+
+      // =====================================================
+      // COMPUTER VISION
+      // =====================================================
+
+      {
+        id: "defect-detection",
+        title: "Manufacturing Defect Detection",
+        category: "Computer Vision",
+        categories: ["cv"],
+        year: "2026",
+        image: "assets/manufacturing-defect.jpg",
+        summary: "An object detection project using YOLOv8n to identify and classify ten types of steel surface defects from the GC10 dataset.",
+        tools: ["Python", "YOLOv8n", "Computer Vision", "PyTorch"],
+        metric: "63.3% mAP@50 · ~26 FPS end-to-end",
+        contribution: [
+          "Trained a YOLOv8n object detection model using transfer learning from COCO weights on 2,294 labeled GC10 images.",
+          "Evaluated model performance on a held-out test set and conducted per-class error analysis.",
+          "Analyzed performance differences across defect classes, identifying class imbalance as an important improvement area.",
+          "Deployed the model on 1080×1920 video and measured inference performance on a Tesla T4."
+        ],
+        results: [
+          "Achieved 63.3% mAP@50 on the held-out test set with 3.4 ms/image inference on a Tesla T4.",
+          "Achieved 97.3% mAP@50 for punching hole and 95.8% for crescent gap.",
+          "Identified weak performance on rare rolled pit samples (9.1% mAP@50, 6 test instances).",
+          "Reached approximately 26 FPS end-to-end video processing and 77 FPS model-only."
+        ],
+        links: [
+          { label: "GitHub repository", url: "https://github.com/aishasha13/Manufacturing-Defect-Detection-" },
+          { label: "View screenshot", url: "https://drive.google.com/file/d/1IMJYKisBsTYhnC9rjACQl2pZ5ExJrCrg/view?usp=sharing" }
+        ]
+      },
+
+      {
+        id: "bananavision",
+        title: "BananaVision",
+        category: "Computer Vision & API Deployment",
+        categories: ["cv", "ai"],
+        year: "2025",
+        image: "assets/banana.jpeg",
+        summary: "A computer vision project combining YOLOv8-based image detection with a FastAPI application for model access.",
+        tools: ["Python", "YOLOv8", "FastAPI", "Computer Vision"],
+        metric: "Object detection model with API integration",
+        contribution: [
+          "Developed a computer vision project using YOLOv8 for image-based object detection.",
+          "Integrated the trained model into a FastAPI application.",
+          "Worked on exposing model inference through an API-based interface."
+        ],
+        results: [
+          "Combined model development with API integration to demonstrate an accessible inference workflow.",
+          "Model evaluation metrics and deployment details can be added when the final project results are available."
+        ],
+        links: [
+          { label: "GitHub repository", url: "https://github.com/aishasha13/BananaVision" },
+        ]
+      },
+
+      // =====================================================
+      // IT GOVERNANCE & BUSINESS
+      // =====================================================
+
+      {
+        id: "cobit",
+        title: "UNDIP Digital Library Assessment",
+        category: "IT Governance & Business Analysis",
+        categories: ["governance"],
+        year: "2025",
+        image: "assets/cobit-assessment.png",
+        summary: "An IT governance assessment of the UNDIP Digital Library using COBIT 2019 to identify governance gaps and formulate improvement recommendations.",
+        tools: ["COBIT 2019", "IT Governance", "Gap Analysis", "Risk Assessment"],
+        metric: "9 findings · 15 prioritized recommendations",
+        contribution: [
+          "Assessed the UNDIP Digital Library using all 11 COBIT 2019 Design Factors.",
+          "Evaluated relevant governance and management objectives across EDM, APO, BAI, and DSS domains.",
+          "Documented IT governance findings and analyzed their potential business impacts.",
+          "Formulated prioritized recommendations to address identified governance gaps."
+        ],
+        results: [
+          "Documented nine IT governance findings, including service availability, external system integration security, and access management gaps.",
+          "Formulated 15 recommendations, including real-time service status monitoring, third-party risk monitoring, SSO implementation, and server performance optimization."
+        ],
+        links: [
+          { label: "View assessment screenshot", url: "https://drive.google.com/file/d/1_da8z7FvY0GrutivM-3Ux4BSwAhoG9ND/view?usp=sharing" }
+        ]
+      }
+    ];
+
+    // RENDER PROJECT CARDS
+
+    const projectsGrid = document.getElementById("projectsGrid");
+    const projectCount = document.getElementById("projectCount");
+    const emptyState = document.getElementById("emptyState");
+
+    function renderProjects(filter = "all") {
+      const filtered = filter === "all"
+        ? projects
+        : projects.filter(project => project.categories.includes(filter));
+
+      projectsGrid.innerHTML = "";
+
+      filtered.forEach(project => {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        const image = document.createElement("div");
+        image.className = "project-image";
+
+        const img = document.createElement("img");
+        img.src = project.image;
+        img.alt = project.title;
+        img.loading = "lazy";
+
+        img.onerror = () => {
+          image.innerHTML = '<span class="image-placeholder">✧</span>';
+        };
+
+        image.appendChild(img);
+
+        const content = document.createElement("div");
+        content.className = "project-content";
+
+        const category = document.createElement("div");
+        category.className = "project-category";
+        category.textContent = project.category + " · " + project.year;
+
+        const title = document.createElement("h3");
+        title.textContent = project.title;
+
+        const summary = document.createElement("p");
+        summary.textContent = project.summary;
+
+        const tools = document.createElement("div");
+        tools.className = "project-tools";
+
+        project.tools.forEach(tool => {
+          const span = document.createElement("span");
+          span.textContent = tool;
+          tools.appendChild(span);
+        });
+
+        const metric = document.createElement("div");
+        metric.className = "project-metric";
+        metric.textContent = project.metric;
+
+        const actions = document.createElement("div");
+        actions.className = "project-actions";
+
+        const detailButton = document.createElement("button");
+        detailButton.className = "small-btn primary";
+        detailButton.textContent = "View details ↗";
+        detailButton.addEventListener("click", () => openProject(project.id));
+        actions.appendChild(detailButton);
+
+        const repoLink = project.links.find(link =>
+          link.label.toLowerCase().includes("github") ||
+          link.label.toLowerCase().includes("live platform")
+        );
+
+        if (repoLink) {
+          const link = document.createElement("a");
+          link.className = "small-btn";
+          link.href = repoLink.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Open project ↗";
+          actions.appendChild(link);
+        }
+
+        content.append(category, title, summary, tools, metric, actions);
+        card.append(image, content);
+        projectsGrid.appendChild(card);
+      });
+
+      projectCount.textContent = `Showing ${filtered.length} of ${projects.length} projects`;
+      emptyState.style.display = filtered.length ? "none" : "block";
+    }
+
+    // FILTER BUTTONS
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(btn =>
+          btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        renderProjects(button.dataset.filter);
+      });
+    });
+
+    // PROJECT DETAIL MODAL
+
+    const modal = document.getElementById("projectModal");
+
+    function openProject(projectId) {
+      const project = projects.find(item => item.id === projectId);
+      if (!project) return;
+
+      document.getElementById("modalCategory").textContent =
+        `${project.category} · ${project.year}`;
+
+      document.getElementById("modalTitle").textContent = project.title;
+      document.getElementById("modalSummary").textContent = project.summary;
+
+      const tools = document.getElementById("modalTools");
+      tools.innerHTML = "";
+
+      project.tools.forEach(tool => {
+        const span = document.createElement("span");
+        span.textContent = tool;
+        tools.appendChild(span);
+      });
+
+      const contribution = document.getElementById("modalContribution");
+      contribution.innerHTML = "";
+
+      project.contribution.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        contribution.appendChild(li);
+      });
+
+      const results = document.getElementById("modalResults");
+      results.innerHTML = "";
+
+      project.results.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        results.appendChild(li);
+      });
+
+      const links = document.getElementById("modalLinks");
+      links.innerHTML = "";
+
+      project.links.forEach(item => {
+        const a = document.createElement("a");
+        a.className = "btn btn-outline";
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = item.label + " ↗";
+        links.appendChild(a);
+      });
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("modalClose").focus();
+    }
+
+    function closeProject() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeProject);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeProject();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeProject();
+    });
+
+    // MOBILE NAVIGATION
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navlinks = document.getElementById("navlinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navlinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navlinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navlinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // INITIAL RENDER
+
+    renderProjects();
+  </script>
+</body>
+</html>
